@@ -20,11 +20,11 @@ useful GARLI documentation in wiki format is available here:
 
  This [[Garli_wiki| wiki]] is the primary documentation for the software. It includes
 
- [[Garli_FAQ | FAQ]]
+[[FAQ | FAQ]]
 
- [[GARLI_Configuration_Settings | Configuration settings]]
+[[GARLI_Configuration_Settings | Configuration settings]]
 
- [[Garli_using_partitioned_models | Using partitioned models]]
+[[Garli_using_partitioned_models | Using partitioned models]]
 
  And lots of other useful information.
 
