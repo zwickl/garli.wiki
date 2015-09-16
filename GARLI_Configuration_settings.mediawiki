@@ -9,7 +9,7 @@ Name of the file containing the aligned sequence data.  Formats accepted are
 PHYLIP, NEXUS and FASTA.  Robust reading of Nexus formatted 
 datasets is done using the Nexus Class Library.  This accommodates things such as interleaved 
 alignments and exclusion sets (exset’s) in NEXUS assumptions blocks (see the FAQ for an 
-example of [[Garli_FAQ#Can_I_specify_alignment_columns_of_my_data_matrix_to_be_excluded.3F | exset usage]]).  Use of NEXUS files is recommended, and is required for partitioned models.
+example of [[FAQ#Can_I_specify_alignment_columns_of_my_data_matrix_to_be_excluded.3F | exset usage]]).  Use of NEXUS files is recommended, and is required for partitioned models.
 
 ===constraintfile (file containing constraint definition)===
 '''constraintfile''' = (filename, '''none''') –
@@ -55,7 +55,7 @@ without a tree topology.   Some notes on starting trees/models:
 **NEXUS trees block.  The trees block can appear in the same file as a NEXUS data or characters block that contains the alignment, although the same filename should then be specified on both the datafname and streefname lines.
 *If multiple trees appear in the specified file and multiple search replicates are specified (see '''[[GARLI_Configuration_Settings#searchreps_.28number_of_independent_search_replicates.29|searchreps]]''' setting), then the first tree is used in the first replicate, the second in the second replicate, etc. 
 *Providing model parameter values: see this page '''[[Specifying_model_parameter_values | Specifying model parameter values]]'''
-*See also the FAQ items on model parameters '''[[Garli_FAQ#Model_parameters | here]]'''.
+*See also the FAQ items on model parameters '''[[FAQ#Model_parameters | here]]'''.
 
 ===attachmentspertaxon (control creation of stepwise addition starting tree)===
 '''attachmentspertaxon''' = (1 to infinity, '''50''') – The number of attachment branches evaluated for each taxon to be added to the tree during the creation of an ML stepwise-addition starting tree.  Briefly, stepwise addition is an algorithm used to make a tree, and involves adding taxa in a random order to a growing tree.  For each taxon to be added, a number of randomly chosen attachment branches are tried and scored, and then the best scoring one is chosen as the location of that taxon.  The attachmentspertaxon setting controls how many attachment points are evaluated for each taxon to be added.  A value of one is equivalent to a completely random tree (only one randomly chosen location is evaluated).  A value of greater than 2 times the number of taxa in the dataset means that all attachment points will be evaluated for each taxon, and will result in very good starting trees (but may take a while on large datasets).  Even fairly small values (< 10) can result in starting trees that are much, much better than random, but still fairly different from one another. 
@@ -174,7 +174,7 @@ amino acid model.  The codon and codon-aminoacid datatypes require nucleotide se
 that is aligned in the correct reading frame. In other words, all gaps in the alignment should 
 be a multiple of 3 in length, and the alignment should start at the first position of a codon.  If 
 the alignment has extra columns at the start, middle or end, they should be removed or 
-excluded with a Nexus exset (see '''[[Garli_FAQ#Can_I_specify_alignment_columns_of_my_data_matrix_to_be_excluded.3F | this FAQ item]]''' for an example of exset usage).  The correct 
+excluded with a Nexus exset (see '''[[FAQ#Can_I_specify_alignment_columns_of_my_data_matrix_to_be_excluded.3F | this FAQ item]]''' for an example of exset usage).  The correct 
 '''[[GARLI_Configuration_Settings#geneticcode_.28code_to_use_in_codon_translation.29 | geneticcode]]''' must also be set.
 
 (New in Version 2.0)
