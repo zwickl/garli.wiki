@@ -1,8 +1,7 @@
 
+[[https://github.com/zwickl/garli/wiki/garlic_icon.jpg|left]]'''Welcome to the GARLI wiki!'''[[https://github.com/zwickl/garli/wiki/garlic_icon.jpg|right]]
 
-[[File:images/garlic_icon.jpg]]
 
-<big>'''Welcome to the GARLI support wiki!'''</big>
 
 What is GARLI?
 
@@ -11,7 +10,8 @@ GARLI is a program that performs phylogenetic inference using the maximum-likeli
 Obtaining GARLI
 Current Version 2.01
 
-You can download GARLI  for Windows or Mac OS X (or get the source code) from Google Code: http://garli.googlecode.com
+Github will be the new home of GARLI, 
+but for now you can still download GARLI  for Windows or Mac OS X (or get the source code) from Google Code: '''http://garli.googlecode.com'''
 
 Documentation and support for GARLI
 
@@ -25,14 +25,14 @@ This [[Garli_wiki| wiki]] is the primary documentation for the software. It incl
 
 And lots of other useful information.
 
-
 Questions may be posted to a the GARLI user forum through the [http://groups.google.com/group/garli_users garli_users] google group.
 You may also email questions and problems to garli{dot}support{at}gmail{dot}com 
 
-Known Issues
+'''Known Issues'''
 
 There are a few known issues. See them here : Known issues with 2.0
-Citing GARLI
+
+'''Citing GARLI'''
 
 If you use GARLI please cite
 
