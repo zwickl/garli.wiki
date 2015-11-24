@@ -243,17 +243,15 @@ This would mean that you are starting with a file called something like garli-1.
 These errors usually appear when trying to compile with the new gcc 4.3, which made some changes regarding file inclusion.  Try changing 
  #include <string>
 to 
-     #include <cstring>
+     #include &lt;cstring&gt;
  at the top of the files '''src/bipartition.h''' and '''src/translatetable.h'''
 
  In '''src/configoptions.h''', add 
-      #include <climits>
+      #include &lt;climits&gt;
 after the other include statements at the top of the file.
 
 If you still have errors, you might also need to add
-<pre>
- #include <cstdio>
-</pre>
+ #include &lt;cstdio&gt;
 at the top of '''bipartition.h'''.
 
 ===How do I fix compiler "error: cannot call constructor ErrorException::ErrorException directly" (usually GCC 4.2 or later)?===
