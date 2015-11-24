@@ -238,11 +238,10 @@ This would mean that you are starting with a file called something like garli-1.
       sh build_garli.sh --ncl-svn
 *(Optional) If you want to pass other flags to the GARLI configure script, you can provide them as other arguments to build_garli.sh.  e.g.
        sh build_garli.sh --open-mp
-       *If you want to build the very latest source in the svn repository (possibly enhanced, possibly broken) see the instructions here: [http://groups.google.com/group/garli_users/web/building-from-source building from source].
 
-===How do I fix compiler errors like "‘strlen’ was not declared in this scope" (usually GCC 4.2 or later)?===
+===How do I fix compiler errors like "strlen was not declared in this scope" (usually GCC 4.2 or later)?===
 These errors usually appear when trying to compile with the new gcc 4.3, which made some changes regarding file inclusion.  Try changing 
-    #include <string>
+ #include <string>
 to 
      #include <cstring>
  at the top of the files '''src/bipartition.h''' and '''src/translatetable.h'''
@@ -252,7 +251,9 @@ to
 after the other include statements at the top of the file.
 
 If you still have errors, you might also need to add
-       #include <cstdio>
+<pre>
+ #include <cstdio>
+</pre>
 at the top of '''bipartition.h'''.
 
 ===How do I fix compiler "error: cannot call constructor ErrorException::ErrorException directly" (usually GCC 4.2 or later)?===
@@ -264,4 +265,4 @@ In the '''src/utility.h file''', change the two lines that start with
     throw ErrorException::ErrorException( ...
 to
      throw ErrorException( ...
- and compile again.
+and compile again.
