@@ -59,20 +59,6 @@ subsetspecificrates = 0 or 1
 
 '''subsetspecificrates''' means to infer overall rate multipliers for each data subset.  This is equivalent to *prset ratepr=variable* in MrBayes
 
-So, there are various combinations here:
-{| border="1"
-|-
-!'''linkmodels'''!!'''subsetspecificrates'''!!'''meaning '''
-|-
-|align="center" | 0 || align="center" | 0 || different models, branch lengths equal
-|-
-|align="center" | 0 || align="center" | 1 || different models, different subset rates 
-|-
-|align="center" | 1 || align="center" | 0 || single model, one set of branch lengths (equivalent to non-partitioned analysis)
-|-
-|align="center" | 1 || align="center" | 1 || single model, different subset rates (like site-specific rates model in PAUP*)
-|}
-
 The normal model configuration entries are the following, with the defaults in *bold*:
 
 datatype = '''nucleotide''', aminoacid, codon-aminoacid or codon
