@@ -1,38 +1,44 @@
 
+[[https://github.com/zwickl/garli/wiki/garlic_icon.jpg|left]]'''Welcome to the GARLI wiki!'''
+[[https://github.com/zwickl/garli/wiki/garlic_icon.jpg]]
 
-[[File:images/garlic_icon.jpg]]
 
-<big>'''Welcome to the GARLI support wiki!'''</big>
 
-What is GARLI?
+'''What is GARLI?'''
 
 GARLI is a program that performs phylogenetic inference using the maximum-likelihood criterion. Several sequence types are supported, including nucleotide, amino acid and codon. Version 2.0 adds support for partitioned models and morphology-like datatypes. It is usable on all operating systems, and is written and maintained by Derrick Zwickl (zwickl{at}mail.arizona{dot}edu or garli.support{at}gmail{dot}com).
 
 Obtaining GARLI
 Current Version 2.01
 
-You can download GARLI  for Windows or Mac OS X (or get the source code) from Google Code: http://garli.googlecode.com
+Github will be the new home of GARLI,
+
+but for now you can still download GARLI  for Windows or Mac OS X (or get the source code) from Google Code: '''http://garli.googlecode.com'''
 
 Documentation and support for GARLI
 
 There are a number of options:
 
-This [[Garli_wiki| wiki]] is the primary documentation for the software. It includes
+<hr>
+This wiki is the primary documentation for the software. It includes
 
 [[FAQ | FAQ]]
+
 [[GARLI_Configuration_Settings | Configuration settings]]
+
 [[Garli_using_partitioned_models | Using partitioned models]]
 
 And lots of other useful information.
-
+<hr>
 
 Questions may be posted to a the GARLI user forum through the [http://groups.google.com/group/garli_users garli_users] google group.
 You may also email questions and problems to garli{dot}support{at}gmail{dot}com 
 
-Known Issues
+'''Known Issues'''
 
 There are a few known issues. See them here : Known issues with 2.0
-Citing GARLI
+
+'''Citing GARLI'''
 
 If you use GARLI please cite
 
