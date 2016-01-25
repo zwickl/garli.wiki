@@ -176,3 +176,97 @@ If you're not sure how to specify a given model, see the FAQ entry '''[[FAQ#MODE
 
 NOTE THAT THE BRACKETED LINES BEFORE EACH MODEL DESCRIPTION ARE '''NOT''' COMMENTS, AND MUST APPEAR AS ABOVE WITH CONSECUTIVE MODEL NUMBERING STARTING AT ONE!
 
+===Choosing partitioning schemes===
+====How many partition subsets can I use?====
+There is no hard limit that is enforced on the number of subsets that you '''''can''''' use.  I've done more than 60 myself.  See the below for considerations about how many you '''''should''''' use.
+
+====What do I need to consider when choosing models and a partitioning scheme?====
+That is a difficult question, and one that is not well investigated in ML phylogenetics (as opposed to Bayesian phylogenetics).  I definitely suggest that you do not partition overly finely, as the likelihood surface becomes difficult to optimize.  Keep in mind that partitioning finely may create subsets with very few changes, and therefore little signal.  This makes the parameter likelihood surfaces very flat and difficult to optimize.  This is particularly true when bootstrapping, which can further reduce signal by creating some resampled datasets with even fewer variable sites.
+
+'''NOTE''' Do not assume that the partitioning scheme and model choice method that you use in MrBayes or another Bayesian method are appropriate in an maximum likelihood context!  This is primarily because the Bayesian way to deal with nuisance parameters is to marginalize over them, meaning to account for the shape of the entire likelihood surface.  This effectively integrates out uncertainty in parameter estimates, even if the likelihood surface is very flat and those estimates are very uncertain.  
+
+In contrast, ML analyses seek to maximize the likelihood with respect to nuisance parameters.  If the likelihood surface is very flat and suggests that a parameter value could nearly equally lie between a value of 1.0 and 3.0, an ML method will still return the value at the very peak of the distribution (lets say 2.329), even if it is only a fraction more likely than surrounding values.  Another reason that Bayesian methods can be more appropriate for analyzing data with little signal is that prior distributions can be used to provide some outside information and keep parameter estimates reasonable.  However, informative prior estimates are not used that often in standard phylogenetic analyses.
+
+====Ok, then how should I partition and choose models in practice?====
+'''NOTE:''' The following assumes that subset specific rates ARE being estimated e.g., subsetspecificrates = 1.
+
+Consider the following procedure that I've used, from a real dataset of 2 genes.  It is fairly complicated, but I think as statistically rigorous as can be expected.  We'll assume that the smallest subsets will be by codon position, thus there are 6 potential subsets.  We'd like to find the most appropriate scheme to use for analyzing each gene separately, as well as both concatenated.  But what model should be chosen for the subsets, and how should the subsets be constructed?  
+
+1. First, construct all reasonable sets of sites for model testing.  This amounts to:
+:* Each codon position of each gene individually (6)
+:* The full concatenated alignment (1)
+:* The full sequence of each gene (2)
+:* The first and second positions combined for each gene (2)
+:* The first, second and third positions pooled across the genes (3)
+Note that this list doesn't need to be exhaustive.  I've omitted various combinations that I find unlikely ''a priori'', for example a combination of first and third positions.
+
+
+2. Now, use unpartitioned models and the AIC criterion with ModelTest or a similar procedure to chose the "best" model for each subset above.  These will be the models applied to each of the subsets as we move to partitioned models.  The following were the results in my case.  If you aren't very familiar with the typical models, the information here: ('''[[GARLI_Configuration_Settings#Model_specification_settings|Model configuration]]''') and some of the items here: ('''[[FAQ#Model_choices| FAQ:Model choices]]''') may be helpful.
+
+
+{|border="1"
+|-bgcolor=grey
+!  width="120" | Alignment
+!  width="120" | Full
+!  width="120" | 1st Pos
+!  width="120" | 2nd Pos
+!  width="120" | 3rd Pos
+!  width="120" | 1st Pos + 2nd Pos
+|-
+| align="center" | Gene 1 || align="center" | GTRIG || align="center" | GTRIG || align="center" | TVMIG || align="center" | TVMIG || align="center" | TVMIG
+|-
+| align="center" | Gene 2 || align="center" | GTRIG || align="center" | GTRIG || align="center" | GTRIG || align="center" | TVMIG || align="center" | TVMIG
+|-
+| align="center" | Concat || align="center" | GTRIG || align="center" | GTRIG || align="center" | GTRIG || align="center" | TVMIG || align="center" | TVMIG
+|}
+
+
+3. Now, create partitioning schemes and configure GARLI partitioned analyses with each subset using the model chosen for it in the previous step.  When choosing the scheme for Gene 1 analyses, the combinations would be each position separately, which I'll denote (1)(2)(3), the three positions together (i.e., unpartitioned or (123) ), and the first and second positions grouped, (12)(3).  For the concatenated alignment there are many more combinations, not all of which need to necessarily be considered.  The models assigned within subsets are from the above table, for example, when partitioning Gene 1 by codon position, the chosen models were GTRIG, TVMIG and TVMIG for the subsets of first, second and third positions respectively.
+
+Now run full GARLI analyses with four search reps (or at least two) for each of these partitioning schemes, and note the best log-likelihood across the search replicates for each partitioning scheme.  Note that you could also do analyses giving GARLI a fixed tree to optimize on, which is actually the more common way that model choice is done.  See [[FAQ#How_do_I_fully_constrain_.28i.e..2C_fix.29_the_tree_topology.3F | here]] for information on fixing the tree topology.
+
+
+4. Now, note the number of model parameters that were estimated in each partitioning scheme.  For example, when partitioning gene 1 by codon position, the chosen models were GTRIG, TVMIG and TVMIG, which have 10, 9 and 9 free parameters respectively.  (GTRIG has 10 parameters because 5 free relative rates + 3 free base frequencies + 1 invariable sites parameter + 1 alpha shape parameter of the gamma distribution = 10). In addition, subset specific rate multipliers were estimated, which adds (#subsets - 1) additional parameters, bringing the total to 30.  Use the log-likelihood score and parameter count to calculate the AIC score for each partitioning scheme as 
+AIC = 2 x (# parameters - lnL).
+
+5. Finally, for each alignment compare the AIC scores of each partitioning scheme and choose the lowest value as the best.  See the below table for my results.  In this example (GTRIG)(TVMIG)(TVMIG) was chosen for first gene and (GTRIG)(GTRIG)(TVMIG) was chosen for the second gene.  The concatenated alignment result was less obvious ''a priori'', with 4 subsets. First positions shared a subset with GTRIG, second positions each had their own model with TVMIG for gene 1 and GTRIG for gene 2, and the third positions shared a subset with TVMIG. 
+The AIC scores are summarized in the following table:
+
+{|border="1"
+|-bgcolor=grey
+!  width="100" | Alignment
+!  width="100" | Partition
+!  width="100" | lnL
+!  width="100" |Parameters
+!  width="100" |AIC
+|-
+|align="center"| Gene 1 || align="center" | (1)(2)(3) || align="center" | -22698.82 || align="center" | 30 || align="center" | 45457.64
+|-
+|align="center"| || align="center" | (12)(3) || align="center" | -22817.84 || align="center" | 19 || align="center" | 45673.68
+|-
+|align="center"| || align="center" |(123) || align="center" | -23524.92 || align="center" | 10 || align="center" | 47069.84
+|-
+|align="center"| || align="center" |  || align="center" |  || align="center" | ||
+|-
+|align="center"| Gene 2 || align="center" | (1)(2)(3) || align="center" | -24537.93 || align="center" | 31 || align="center" | 49137.85
+|-
+|align="center"| || align="center" | (12)(3) || align="center" | -24639.11 || align="center" | 19 || align="center" | 49316.22
+|-
+|align="center"| || align="center" | (123) || align="center" | -25353.78 || align="center" | 10 || align="center" | 50727.55
+|-
+|align="center"| || align="center" |  || align="center" |  || align="center" | ||
+|-
+|align="center"|Concat || align="center" | (11)(2)(2)(33) || align="center" | -47384.54 || align="center" | 42 || align="center" | 94853.08
+|-
+|align="center"| || align="center" | (1)(2)(1)(2)(33) || align="center" | -47375.30 || align="center" | 53 || align="center" | 94856.60
+|-
+|align="center"| || align="center" | (1)(2)(3)(1)(2)(3) || align="center" | -47373.34 || align="center" | 62 || align="center" | 94870.69
+|-
+|align="center"| || align="center" | (11)(22)(33) || align="center" | -47408.21 || align="center" | 31 || align="center" | 94878.43
+|-
+|align="center"| || align="center" | (1212)(33) || align="center" | -47614.47 || align="center" | 19 || align="center" | 95266.94
+|-
+|align="center"| || align="center" | 123123 || align="center" | -49038.37 || align="center" | 10 || align="center" | 98096.75
+|-
+|align="center"| || align="center" | (123)(123) || align="center" | -49031.42 || align="center" | 21 || align="center" | 98104.83
+|}
