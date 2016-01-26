@@ -1,6 +1,6 @@
 
 ==GARLI for "standard" data==
-GARLI 2.0+ implements the "Mk" and "Mkv" models of Lewis (2001), "A Likelihood Approach to Estimating Phylogeny from Discrete Morphological Data".
+GARLI 2.0 and later implements the "Mk" and "Mkv" models of Lewis (2001), "A Likelihood Approach to Estimating Phylogeny from Discrete Morphological Data".
 
 '''Specific information on the use of morphology data appears on this page, but be sure to read the primary documentation for the [[Garli_using_partitioned_models]].'''
 
@@ -25,7 +25,7 @@ GARLI 2.0+ implements the "Mk" and "Mkv" models of Lewis (2001), "A Likelihood A
 One potential use of the "standard" data models implemented here is to encode indels (gaps) from your alignment as independent characters (in a separate data matrix) and analyze them simultaneously with your sequence data in a partitioned analysis.  Note that the jury remains out on whether this is a good or helpful approach to take, and I don't necessarily endorse it.  Certainly the gap and sequence matrices are not independent of one another, and will tend to reinforce each others signals, thus raising support in a way that may or may not be appropriate.
 
 ==Availability==
-Version 2.0 allows these models, and is available here: [http://garli.googlecode.com http://garli.googlecode.com]
+Version 2.0 and later allows these models, and is available here: [http://garli.googlecode.com http://garli.googlecode.com]
 
 ==Basic usage==
 Very little needs to be done to use the Mk/Mkv models.  
@@ -70,7 +70,7 @@ Get your data ready.  In your Nexus datafile, your sequence data and Mk type dat
 Note that this means that you will need to use a taxa block in addition to your characters blocks.  If you are using multiple types of data you cannot use data blocks.  As for how to get your data into this format, two options are to paste multiple characters blocks into a single file (with one taxa block), or to get your data into Mesquite as separate matrices and then save it.
 
 ===Configuration===
-At this point the run can be configured as a typical partitioned analysis.  Lots more information on that appears here: [[Partition_testing_version]]. 
+At this point the run can be configured as a typical partitioned analysis.  Lots more information on that appears here: [[Garli_using_partitioned_models]]. 
 
 In short, the multiple models are specified in the below format.  Note that the "[model1]" and "[model2]" bits are important, and indicate which characters blocks (or partition subsets) the models are applied to, with the order being the same.  Note that the numbering starts at 1, so the first characters block is model1, the second model2, etc.  Assuming that the characters blocks in the file appeared with the nucleotide data first:  
 
