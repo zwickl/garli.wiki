@@ -1,0 +1,110 @@
+
+This page details how to combine partitioned DNA and morphology-like data types.  
+
+Previous documentation of the Mk/Mkv models covered how to combine DNA and morphology data. e.g., a partitioned model with two subsets consisting of:
+
+RAG1, Morphology
+
+But the use of multiple DNA subsets with morphology was not documented (an oversight), e.g. four subsets consisting of, 
+
+RAG1 first positions, RAG1 second positions, RAG1 third positions, morphology
+
+The configuration of such a model is difficult in part due to limitations in the NEXUS standard, not due to concious design choices. I hope to simpify this in the future.
+
+As with all partitioned analyses in GARLI, corresponding configuration must be added to both the NEXUS datafile and the garli.conf file.
+
+**Configuration in the NEXUS dataile**
+
+Below is an example NEXUS datafile with a 9 site DNA sequence partitioned by codon position plus a morphology subset.  The tricky part is that the sets block and charpartition command DO NOT refer to the morphology data, the NEXUS standard does not allow for a single sets block to refer to multiple characters blocks.
+
+Note that the morphology characters block needs to come after the DNA characters block
+
+ #NEXUS
+ BEGIN TAXA;
+    DIMENSIONS NTAX=8;
+    TAXLABELS
+        T1 T2 T3 T4 T5 T6 T7 T8
+    ;
+ END;
+ BEGIN CHARACTERS;
+    TITLE  Gene1;
+    DIMENSIONS  NCHAR=9;
+    FORMAT DATATYPE = DNA GAP = - MISSING = ?;
+    MATRIX
+    T1    CCTGTGACT
+    T2    CCCATGAGC
+    T3    CCAATGAGT
+    T4    CCCATGACC
+    T5    CCTATGAGT
+    T6    CCCATGAGC
+    T7    CCCATGAAC
+    T8    CCCATGAGT
+ ;
+ END;
+ BEGIN CHARACTERS;
+    TITLE  Morph;
+    DIMENSIONS  NCHAR=3;
+    FORMAT DATATYPE = STANDARD GAP = - MISSING = ? SYMBOLS = "  0 1 2 3";
+    MATRIX
+    T1    122 
+    T2  122
+    T3    031 
+    T4   031  
+    T5  031
+    T6   032  
+    T7    032
+    T8    033
+ ;
+ end;
+ begin sets;
+ [the charpartition defined here ONLY CONTAINS THE DNA DATA, NOT THE MORPHOLOGY]
+ charset one (CHARACTERS = Gene1)  =  1-.\3;
+ charset two (CHARACTERS = Gene1  =  2-.\3;
+ charset three (CHARACTERS = Gene1)  =  3-.\3;
+ charpartition byPos = 1:one, 2:two, 3:three;
+ end;
+
+
+
+**Model configuration in the garli.conf file ** 
+For specification of a partitioned model with three DNA subsets and morphology (IN CONJUNCTION WITH THE ABOVE NEXUS DATAFILE) the model section of the garli.conf file might look like this:
+
+ [model1]
+ datatype = nucleotide
+ ratematrix = ( 0 1 2 2 3 4 )
+ statefrequencies = estimate
+ ratehetmodel = gamma
+ numratecats = 4
+ invariantsites = none
+
+ [model2]
+ datatype = nucleotide
+ ratematrix = ( 0 1 2 1 0 3 )
+ statefrequencies = estimate
+ ratehetmodel = gamma
+ numratecats = 4
+ invariantsites = none
+
+ [model3]
+ datatype = nucleotide
+ ratematrix = ( 0 1 2 3 1 0 )
+ statefrequencies = estimate
+ ratehetmodel = gamma
+ numratecats = 4
+ invariantsites = estimate
+
+ [model4]
+ datatype = standardvariable
+ ratematrix = 1rate
+ statefrequencies = equal
+ ratehetmodel = none
+ numratecats = 1
+ invariantsites = none
+
+
+To reiterate, the important points are:
+# The sets block in the nexus file only refers to the sequence data
+# The morphology characters block must come after the dna characters block.
+# In the garli.conf file the sequence model subsets will be listed first, in the order defined in the charpartition.
+# In the garli.conf file the morphology model subset will be the last model listed
+
