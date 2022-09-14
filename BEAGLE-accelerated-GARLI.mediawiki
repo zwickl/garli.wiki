@@ -9,7 +9,7 @@ First install the beagle-lib library following the directions found here:
 
 https://github.com/beagle-dev/beagle-lib
 
-Building beagle-lib will GPU support will require the Nvidia CUDA SDK:
+Building beagle-lib with GPU support will require the Nvidia CUDA SDK:
 
 https://developer.nvidia.com/cuda-toolkit
 
