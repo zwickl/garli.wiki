@@ -1,0 +1,56 @@
+
+As of version 2.2, GARLI supports use of the beagle-lib computation library, which enables to use of much faster computation using GPU accelerators or SSE.
+
+The choice whether to compile a GARLI executable that supports BEAGLE (GARLI-BEAGLE) is made at compile time.  
+
+==Building BEAGLE enabled GARLI==
+===Installing beagle-lib===
+First install the beagle-lib library following the directions found here:
+
+https://github.com/beagle-dev/beagle-lib
+
+Building beagle-lib will GPU support will require the Nvidia CUDA SDK:
+
+https://developer.nvidia.com/cuda-toolkit
+
+===installing the Nexus Class Library (NCL)===
+The Nexus Class Library is a required dependency of all versions of GARLI, and is available here:
+
+https://github.com/mtholder/ncl
+
+===compiling GARLI===
+ git clone git@github.com:zwickl/garli.git
+ cd garli/garli/trunk
+ ./bootstrap.sh
+
+At this point the process follows a typical configure, make, make install procedure
+
+If NCL or BEAGLE were installed in custom locations, you may need to provide the paths using 
+the --with-ncl and --with-beagle configure flags
+
+ ./configure --enable-beagle --with-ncl=<path> --with-beagle=<path> 
+ make
+ make install
+
+
+Note that the GARLI executable created with this procedure will require the BEAGLE library to run.  The choice whether to use BEAGLE cannot be made at runtime.
+
+All GARLI executables will have the same name, regardless of the compile options.  So, to have multiple versions of GARLI you will need to rename the executables.  
+
+
+==Using BEAGLE enabled GARLI==
+Using GARLI-BEAGLE is essentially the same 
+See files in the example directory for typical GARLI configuration and input files.
+
+If BEAGLE-enable GARLI detects a GPU, it will automatically attempt to use it.  Otherwise it will default to an SSE implementation.
+
+
+===Model limitations===
+Only standard sequence models (nucleotide, amino acid and codon) are supported by GARLI-BEAGLE 
+
+
+
+
+
+
+
