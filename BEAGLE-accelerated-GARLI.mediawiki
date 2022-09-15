@@ -1,7 +1,7 @@
 
 ==BEAGLE accelerated GARLI==
 
-As of version 2.2, GARLI supports use of the beagle-lib computation library, which results in much faster computation using GPU accelerators or SSE.
+As of version 2.2, GARLI supports use of the beagle-lib computation library, which results in much faster computation using GPU accelerators.
 
 The choice of whether to create a GARLI executable that supports BEAGLE (GARLI-BEAGLE) or a standard version of GARLI is made at compile time.  
 
