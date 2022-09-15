@@ -1,4 +1,6 @@
 
+==BEAGLE enabled GARLI==
+
 As of version 2.2, GARLI supports use of the beagle-lib computation library, which results in much faster computation using GPU accelerators or SSE.
 
 The choice of whether to create a GARLI executable that supports BEAGLE (GARLI-BEAGLE) or a standard version of GARLI is made at compile time.  
@@ -51,8 +53,8 @@ There are a few settings relevant to GARLI-BEAGLE settings that may be specified
 *GARLI-BEAGLE identifies hardware that can be used for likelihood computation (generally CPUs and GPUs, possibly multiple of each)
 *For each piece of physical computational hardware, a number of characteristics of the computation method (termed implementations) can also be specified (e.g., single vs double precision floating point calculations.)
 *To list the available hardware and the corresponding possible implementations, you may invoke GARLI-BEAGLE with the -r flag
-*you can provide flags to GARLI-BEAGLE to tell it how to choose a resource/implementation from those that are available 
-Possible flags are:
+*Flags may be specified to GARLI-BEAGLE to tell it how to choose a resource/implementation from those that are available 
+*The available flags are:
 **GPU - Use Graphics-Processing Unit hardware (the default if GPU hardware is available)
 **CPU - Use typical processor hardware (the default if no GPU hardware is available)
 **CUDA - Use the CUDA GPU programming implementation (Only available on Nvidia GPUs, where it is the default)
@@ -63,17 +65,18 @@ Possible flags are:
 **OPENMP - Use the OpenMP multithreading library to accelerate computations on multicore CPU Hardware
 * Several command line options can be used to guide BEAGLE's resource choice:
 **-f FLAGS :pass flags to beagle library to help it choose a specific resource/implementation. Depending on the operating system, available hardware and the BEAGLE library compilation, they may not all work. Multiple options may be specified (i.e. -f GPU SINGLE)
-:Note that -f flags are interpreted as beagle *preferences*, so can be ignored when not able to be met
+::Note that -f flags are interpreted as beagle *preferences*, so can be ignored when not able to be met
 **-F FLAGS :same as -f, except interpret the flags as beagle *requirements*
 **--device <device num>   Use the specified beagle device number (as displayed with the -r flag).
 
 
-*Notes and examples:
-**GARLI-BEAGLE's default resource choosing behavior is usually fine.
+*Notes and examples
+**GARLI-BEAGLE's default choice of computational resources can usually be used, but see above for information on fine tuning it.
 **If  detects a GPU, it will automatically attempt to use it.
 **If no GPU is available, it will default to an SSE CPU implementation.
 **To instruct GARLI-BEAGLE to use CPU resources even if GPUs are available, specify the command line argument -F CPU
 **When multiple GPUs are found and a multilocus partitioned dataset is being analyzed, the locus computations will be spread across GPUs.  There is no benefit to using multiple GPUs for a single locus analysis.
+**The speed improvement seen with GARLI-BEAGLE will be greatest on analyses with large alignments and using amino acid and codon models.
 
 ===Limitations===
 Only standard sequence models (nucleotide, amino acid and codon) are supported by GARLI-BEAGLE.  The Mk and Mkv models are not supported, so any dataset containing a matrix with presence/absence or categorical data will need to have that matrix removed or excluded.
