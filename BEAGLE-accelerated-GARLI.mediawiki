@@ -12,13 +12,13 @@ https://github.com/beagle-dev/beagle-lib
 
 https://developer.nvidia.com/cuda-toolkit
 
-===installing the Nexus Class Library (NCL)===
+===Installing the Nexus Class Library (NCL)===
 The Nexus Class Library is a required dependency of all versions of GARLI.  Code and build instructions are available here:
 
 
 https://github.com/mtholder/ncl
 
-===compiling GARLI-BEAGLE ===
+===Compiling GARLI-BEAGLE ===
 
 1. Obtain the source code: 
 
