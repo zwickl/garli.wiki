@@ -1,24 +1,27 @@
 
-As of version 2.2, GARLI supports use of the beagle-lib computation library, which enables to use of much faster computation using GPU accelerators or SSE.
+As of version 2.2, GARLI supports use of the beagle-lib computation library, which results in much faster computation using GPU accelerators or SSE.
 
-The choice whether to compile a GARLI executable that supports BEAGLE (GARLI-BEAGLE) is made at compile time.  
+The choice of whether to create a GARLI executable that supports BEAGLE (GARLI-BEAGLE) or a standard version of GARLI is made at compile time.  
 
 ==Building BEAGLE enabled GARLI==
 ===Installing beagle-lib===
-First install the beagle-lib library following the directions found here:
+*You must first install the beagle-lib library following the directions found here
 
 https://github.com/beagle-dev/beagle-lib
-
-Building beagle-lib with GPU support will require the Nvidia CUDA SDK:
+*Building beagle-lib with Nvidia GPU support will require installing the Nvidia CUDA SDK
 
 https://developer.nvidia.com/cuda-toolkit
 
 ===installing the Nexus Class Library (NCL)===
-The Nexus Class Library is a required dependency of all versions of GARLI, and is available here:
+The Nexus Class Library is a required dependency of all versions of GARLI.  Code and build instructions are available here:
+
 
 https://github.com/mtholder/ncl
 
-===compiling GARLI===
+===compiling GARLI-BEAGLE ===
+
+1. Obtain the source code: 
+
  git clone git@github.com:zwickl/garli.git
  cd garli/garli/trunk
  ./bootstrap.sh
@@ -32,21 +35,50 @@ the --with-ncl and --with-beagle configure flags
  make
  make install
 
+Note that the GARLI executable created with this procedure will require the BEAGLE library to run, so the location of the beagle libraries may need to be added to your LD_LIBRARY_PATH environment variable.  
 
-Note that the GARLI executable created with this procedure will require the BEAGLE library to run.  The choice whether to use BEAGLE cannot be made at runtime.
+Note that the choice whether or not to use BEAGLE computation cannot be made at runtime.
 
-All GARLI executables will have the same name, regardless of the compile options.  So, to have multiple versions of GARLI you will need to rename the executables.  
+Also note that all GARLI executables will have the same name, regardless of the compile options.  So, to have multiple versions of GARLI you will need to copy and rename the executables.  
 
+==Using BEAGLE accelerated GARLI==
+*Using GARLI-BEAGLE is essentially the same  as using any other version. See files in the example directory for examples of typical GARLI configuration and input files.
 
-==Using BEAGLE enabled GARLI==
-Using GARLI-BEAGLE is essentially the same 
-See files in the example directory for typical GARLI configuration and input files.
-
-If BEAGLE-enable GARLI detects a GPU, it will automatically attempt to use it.  Otherwise it will default to an SSE implementation.
+There are a few settings relevant to GARLI-BEAGLE settings that may be specified as command line arguments
 
 
-===Model limitations===
-Only standard sequence models (nucleotide, amino acid and codon) are supported by GARLI-BEAGLE 
+===GARLI-BEAGLE Resources===
+*GARLI-BEAGLE identifies hardware that can be used for likelihood computation (generally CPUs and GPUs, possibly multiple of each)
+*For each piece of physical computational hardware, a number of characteristics of the computation method (termed implementations) can also be specified (e.g., single vs double precision floating point calculations.)
+*To list the available hardware and the corresponding possible implementations, you may invoke GARLI-BEAGLE with the -r flag
+*you can provide flags to GARLI-BEAGLE to tell it how to choose a resource/implementation from those that are available 
+Possible flags are:
+**GPU - Use Graphics-Processing Unit hardware (the default if GPU hardware is available)
+**CPU - Use typical processor hardware (the default if no GPU hardware is available)
+**CUDA - Use the CUDA GPU programming implementation (Only available on Nvidia GPUs, where it is the default)
+**OPENCL - Use the OPENCL GPU programming implementation
+**DOUBLE - Use double  precision floating point calculations (This is the default, as it allows for more precise likelihood calculations) 
+**SINGLE - Use single precision floating point calculations (This allows for faster computation, at the cost of likelihood calculation precision)
+**SSE - Use SSE extensions to accelerate computations on CPU hardware (This is the default for CPU hardware)
+**OPENMP - Use the OpenMP multithreading library to accelerate computations on multicore CPU Hardware
+* Several command line options can be used to guide BEAGLE's resource choice:
+**-f FLAGS :pass flags to beagle library to help it choose a specific resource/implementation. Depending on the operating system, available hardware and the BEAGLE library compilation, they may not all work. Multiple options may be specified (i.e. -f GPU SINGLE)
+:Note that -f flags are interpreted as beagle *preferences*, so can be ignored when not able to be met
+**-F FLAGS :same as -f, except interpret the flags as beagle *requirements*
+**--device <device num>   Use the specified beagle device number (as displayed with the -r flag).
+
+
+*Notes and examples:
+**GARLI-BEAGLE's default resource choosing behavior is usually fine.
+**If  detects a GPU, it will automatically attempt to use it.
+**If no GPU is available, it will default to an SSE CPU implementation.
+**To instruct GARLI-BEAGLE to use CPU resources even if GPUs are available, specify the command line argument -F CPU
+**When multiple GPUs are found and a multilocus partitioned dataset is being analyzed, the locus computations will be spread across GPUs.  There is no benefit to using multiple GPUs for a single locus analysis.
+
+===Limitations===
+Only standard sequence models (nucleotide, amino acid and codon) are supported by GARLI-BEAGLE.  The Mk and Mkv models are not supported, so any dataset containing a matrix with presence/absence or categorical data will need to have that matrix removed or excluded.
+
+
 
 
 
