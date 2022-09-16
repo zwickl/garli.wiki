@@ -7,18 +7,11 @@ The choice of whether to create a GARLI executable that supports BEAGLE (GARLI-B
 
 ==Building BEAGLE enabled GARLI==
 ===Installing beagle-lib===
-*You must first install the beagle-lib library following the directions found here
-
-https://github.com/beagle-dev/beagle-lib
-*Building beagle-lib with Nvidia GPU support will require installing the Nvidia CUDA SDK
-
-https://developer.nvidia.com/cuda-toolkit
+*You must first install the beagle-lib library following the directions found here<br>https://github.com/beagle-dev/beagle-lib
+*Building beagle-lib with Nvidia GPU support will require installing the Nvidia CUDA SDK<br>https://developer.nvidia.com/cuda-toolkit
 
 ===Installing the Nexus Class Library (NCL)===
-The Nexus Class Library is a required dependency of all versions of GARLI.  Code and build instructions are available here:
-
-
-https://github.com/mtholder/ncl
+The Nexus Class Library is a required dependency of all versions of GARLI.  Code and build instructions are available here<br>https://github.com/mtholder/ncl
 
 ===Compiling GARLI-BEAGLE ===
 
@@ -39,15 +32,13 @@ the --with-ncl and --with-beagle configure flags
 
 Note that the GARLI executable created with this procedure will require the BEAGLE library to run, so the location of the beagle libraries may need to be added to your LD_LIBRARY_PATH environment variable.  
 
-Note that the choice whether or not to use BEAGLE computation cannot be made at runtime.
-
 Also note that all GARLI executables will have the same name, regardless of the compile options.  So, to have multiple versions of GARLI you will need to copy and rename the executables.  
 
 ==Using BEAGLE accelerated GARLI==
-*Using GARLI-BEAGLE is essentially the same  as using any other version. See files in the example directory for examples of typical GARLI configuration and input files.
+*Using GARLI-BEAGLE is essentially the same  as using any other version of GARLI. See the example directory for typical GARLI configuration and input files.
 
 
-===Understanding GARLI-BEAGLE Resources===
+===Understanding and choosing GARLI-BEAGLE Resources===
 *GARLI-BEAGLE identifies hardware that can be used for likelihood computation (generally CPUs and GPUs, possibly multiple of each)
 *For each piece of physical computational hardware, a number of characteristics of the computation method (termed implementations) can also be specified (e.g., single vs double precision floating point calculations.)
 *To list the available hardware and the corresponding possible implementations, you may invoke GARLI-BEAGLE with the -r flag
